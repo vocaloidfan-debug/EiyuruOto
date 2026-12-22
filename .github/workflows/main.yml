@@ -1,0 +1,31 @@
+name: EiyuruOto EXE Derle
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Depoyu İndir
+        uses: actions/checkout@v4
+
+      - name: Python Kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: PyInstaller Kur
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller
+
+      - name: EXE Oluştur
+        run: pyinstaller --onefile --noconsole --name "EiyuruOto" "EiyuruOto ver 0.0.1.py"
+
+      - name: EXE Dosyasını Yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: EiyuruOto-Windows
+          path: dist/EiyuruOto.exe
